@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MakerMargin — Free Etsy Fee & Profit Calculator (2026 Fees)</title>
+<meta name="description" content="Free Etsy fee calculator updated for 2026. See exactly what Etsy takes from every sale — listing, transaction, processing & Offsite Ads fees — and what you actually keep.">
+<meta property="og:title" content="MakerMargin — What does Etsy actually take from your sale?">
+<meta property="og:description" content="Free Etsy fee & profit calculator, updated for 2026 fees. Type your price, see your real profit — plus a reverse calculator that tells you what to charge.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,50&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Etsy take from a sale in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For US sellers, Etsy charges a $0.20 listing fee, a 6.5% transaction fee on the item price plus shipping, and a payment processing fee of 3% + $0.25. If the sale came from an Offsite Ad, add another 12% (if your shop made over $10,000 in the last 365 days) or 15%. On a typical $30 item with $5 shipping, mandatory fees total about $3.78 — roughly 11% of the order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Etsy transaction fee apply to shipping?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Etsy's 6.5% transaction fee applies to the total the buyer pays you, including shipping and gift wrap — not just the item price. This surprises many sellers and is one of the most common reasons handmade shops underprice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Etsy Offsite Ads fee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When Etsy advertises your listing off-platform and a buyer purchases through that ad, you pay an Offsite Ads fee: 12% of the order if your shop made $10,000+ in the past 365 days (mandatory), or 15% if under that threshold (you can opt out)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I price my Etsy products to actually make a profit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Work backwards: decide the profit margin you want, add up your materials, labor, and shipping costs, then solve for the price that covers Etsy's percentage fees on top. Because Etsy fees are a percentage of your price, you can't just add a flat amount — use a reverse pricing calculator to get it exact."
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --paper:#F8F2E7;
+  --paper-deep:#F1E7D4;
+  --ink:#2B2620;
+  --ink-soft:#6B6156;
+  --clay:#C14E28;
+  --clay-dark:#A03D1B;
+  --sage:#5F7A4E;
+  --sage-deep:#4A6139;
+  --gold:#B98A2F;
+  --receipt:#FFFDF6;
+  --line:rgba(43,38,32,.16);
+  --shadow:0 24px 60px -24px rgba(43,38,32,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Karla',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+/* paper grain */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1000;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection{background:var(--clay);color:var(--receipt)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative}
+
+/* ---------- header ---------- */
+header{
+  padding:20px 0;border-bottom:1.5px dashed var(--line);
+}
+header .wrap{display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Fraunces',serif;font-weight:700;font-size:1.35rem;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.brand em{font-style:italic;color:var(--clay)}
+.header-cta{
+  font-family:'IBM Plex Mono',monospace;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--clay);text-decoration:none;border:1.5px solid var(--clay);padding:9px 16px;border-radius:999px;
+  transition:all .2s ease;
+}
+.header-cta:hover{background:var(--clay);color:var(--receipt)}
+
+/* ---------- hero ---------- */
+.hero{padding:84px 0 40px;position:relative}
+.hero .kicker{
+  font-family:'IBM Plex Mono',monospace;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sage-deep);display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;
+  animation:rise .7s .05s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero .kicker::before{content:"";width:34px;height:1.5px;background:var(--sage-deep)}
+h1{
+  font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.6rem,6.2vw,4.6rem);
+  line-height:1.03;letter-spacing:-.025em;max-width:14ch;
+  animation:rise .7s .15s cubic-bezier(.2,.7,.2,1) both;
+}
+h1 .strike{position:relative;white-space:nowrap}
+h1 .strike::after{
+  content:"";position:absolute;left:-2%;right:-2%;top:54%;height:.09em;background:var(--clay);border-radius:2px;
+  transform:rotate(-1.5deg);transform-origin:left;
+  animation:strike .5s .9s cubic-bezier(.6,0,.3,1) both;
+}
+h1 em{font-style:italic;color:var(--clay)}
+.hero p.lede{
+  margin-top:26px;font-size:1.16rem;color:var(--ink-soft);max-width:52ch;
+  animation:rise .7s .25s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero p.lede strong{color:var(--ink)}
+.fee-stamp{
+  position:absolute;right:24px;top:70px;width:150px;height:150px;pointer-events:none;
+  animation:stamp .55s .8s cubic-bezier(.2,1.6,.4,1) both;
+}
+@media(max-width:900px){.fee-stamp{display:none}}
+.fee-stamp svg{width:100%;height:100%;animation:spin 40s linear infinite}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes strike{from{transform:scaleX(0) rotate(-1.5deg)}to{transform:scaleX(1) rotate(-1.5deg)}}
+@keyframes stamp{from{opacity:0;transform:scale(1.6) rotate(14deg)}to{opacity:1;transform:scale(1) rotate(8deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- calculator ---------- */
+.calc{padding:36px 0 90px}
+.calc-grid{
+  display:grid;grid-template-columns:1fr 400px;gap:44px;align-items:start;
+  animation:rise .7s .38s cubic-bezier(.2,.7,.2,1) both;
+}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+
+.panel{
+  background:var(--paper-deep);border:1.5px solid var(--line);border-radius:20px;padding:34px;
+  position:relative;
+}
+.panel h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;letter-spacing:-.01em;margin-bottom:6px}
+.panel .sub{font-size:.95rem;color:var(--ink-soft);margin-bottom:26px}
+
+.field{margin-bottom:20px}
+.field label{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-weight:700;font-size:.9rem;margin-bottom:8px;letter-spacing:.01em;
+}
+.field label .hint{font-weight:400;font-size:.78rem;color:var(--ink-soft)}
+.money-input{position:relative}
+.money-input span{
+  position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  font-family:'IBM Plex Mono',monospace;color:var(--ink-soft);font-size:.95rem;
+}
+input[type=number]{
+  width:100%;padding:13px 16px 13px 34px;
+  font-family:'IBM Plex Mono',monospace;font-size:1.05rem;font-weight:500;color:var(--ink);
+  background:var(--receipt);border:1.5px solid var(--line);border-radius:12px;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+  -moz-appearance:textfield;
+}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+input[type=number]:focus{border-color:var(--clay);box-shadow:0 0 0 4px rgba(193,78,40,.12)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:480px){.field-row{grid-template-columns:1fr}}
+
+fieldset.toggle-set{border:none;margin:26px 0 0;padding:18px 0 0;border-top:1.5px dashed var(--line)}
+fieldset.toggle-set legend{
+  font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-soft);padding-right:12px;
+}
+.toggle{display:flex;align-items:flex-start;gap:12px;margin-top:14px;cursor:pointer}
+.toggle input{position:absolute;opacity:0}
+.toggle .switch{
+  flex:none;width:42px;height:24px;border-radius:999px;background:var(--receipt);
+  border:1.5px solid var(--line);position:relative;transition:background .2s,border-color .2s;margin-top:2px;
+}
+.toggle .switch::after{
+  content:"";position:absolute;top:2.5px;left:3px;width:15px;height:15px;border-radius:50%;
+  background:var(--ink-soft);transition:transform .2s,background .2s;
+}
+.toggle input:checked + .switch{background:var(--clay);border-color:var(--clay)}
+.toggle input:checked + .switch::after{transform:translateX(17px);background:var(--receipt)}
+.toggle input:focus-visible + .switch{box-shadow:0 0 0 4px rgba(193,78,40,.18)}
+.toggle .t-label{font-size:.92rem;font-weight:700}
+.toggle .t-label small{display:block;font-weight:400;color:var(--ink-soft);font-size:.8rem}
+.ads-rate{display:none;margin:12px 0 0 54px;gap:8px}
+.ads-rate.show{display:flex}
+.ads-rate button{
+  font-family:'IBM Plex Mono',monospace;font-size:.78rem;font-weight:600;padding:7px 13px;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--receipt);color:var(--ink-soft);cursor:pointer;transition:all .15s;
+}
+.ads-rate button.on{border-color:var(--clay);background:var(--clay);color:var(--receipt)}
+
+/* ---------- receipt ---------- */
+.receipt-wrap{position:sticky;top:24px}
+.receipt{
+  background:var(--receipt);box-shadow:var(--shadow);
+  padding:30px 28px 0;position:relative;border-radius:4px 4px 0 0;
+  transform:rotate(.6deg);
+}
+.receipt::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.receipt-tail{
+  height:22px;transform:rotate(.6deg);margin-top:-1px;
+  background:
+    linear-gradient(-45deg,transparent 70.7%,var(--receipt) 0) 0 0/22px 22px repeat-x,
+    linear-gradient(45deg,transparent 70.7%,var(--receipt) 0) 0 0/22px 22px repeat-x;
+  filter:drop-shadow(0 18px 24px rgba(43,38,32,.18));
+}
+.receipt h3{
+  font-family:'IBM Plex Mono',monospace;font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  text-align:center;padding-bottom:14px;border-bottom:1.5px dashed var(--line);
+}
+.receipt h3 small{display:block;letter-spacing:.1em;font-weight:400;color:var(--ink-soft);margin-top:4px;font-size:.68rem}
+.r-lines{font-family:'IBM Plex Mono',monospace;font-size:.88rem;padding:16px 0;border-bottom:1.5px dashed var(--line)}
+.r-line{display:flex;justify-content:space-between;padding:5px 0;color:var(--ink)}
+.r-line .amt{font-weight:500;font-variant-numeric:tabular-nums}
+.r-line.fee{color:var(--clay-dark)}
+.r-line.fee .amt::before{content:"−"}
+.r-line.cost{color:var(--gold)}
+.r-line.cost .amt::before{content:"−"}
+.r-line.muted{color:var(--ink-soft);font-size:.78rem}
+.r-line.hidden{display:none}
+.r-total{padding:18px 0 8px;text-align:center}
+.r-total .label{
+  font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);
+}
+.r-total .big{
+  font-family:'Fraunces',serif;font-weight:700;font-size:3.1rem;letter-spacing:-.03em;line-height:1.1;
+  color:var(--sage-deep);font-variant-numeric:tabular-nums;transition:color .2s;
+}
+.r-total .big.loss{color:var(--clay-dark)}
+.r-total .per-dollar{
+  display:inline-block;margin:8px 0 4px;font-size:.85rem;font-weight:700;color:var(--receipt);
+  background:var(--sage);padding:5px 14px;border-radius:999px;transition:background .2s;
+}
+.r-total .per-dollar.loss{background:var(--clay-dark)}
+.margin-bar{height:10px;border-radius:99px;background:var(--paper-deep);overflow:hidden;margin:16px 0 6px;display:flex}
+.margin-bar div{height:100%;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.margin-bar .seg-fees{background:var(--clay)}
+.margin-bar .seg-costs{background:var(--gold)}
+.margin-bar .seg-profit{background:var(--sage)}
+.bar-key{display:flex;justify-content:center;gap:14px;font-size:.72rem;font-family:'IBM Plex Mono',monospace;color:var(--ink-soft);padding-bottom:20px}
+.bar-key span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.bar-key .k-fees::before{background:var(--clay)}
+.bar-key .k-costs::before{background:var(--gold)}
+.bar-key .k-profit::before{background:var(--sage)}
+
+/* ---------- reverse pricing ---------- */
+.reverse{padding:20px 0 90px}
+.reverse-inner{
+  background:var(--ink);color:var(--paper);border-radius:24px;padding:56px 48px;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;position:relative;overflow:hidden;
+}
+@media(max-width:900px){.reverse-inner{grid-template-columns:1fr;padding:40px 28px}}
+.reverse-inner::after{
+  content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;
+  border:1.5px dashed rgba(248,242,231,.25);
+}
+.reverse h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.02em;line-height:1.1}
+.reverse h2 em{font-style:italic;color:#E8A87C}
+.reverse p{margin-top:16px;color:rgba(248,242,231,.75);max-width:44ch}
+.slider-block{margin-top:30px}
+.slider-block label{
+  display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:.8rem;
+  letter-spacing:.1em;text-transform:uppercase;color:rgba(248,242,231,.7);margin-bottom:12px;
+}
+.slider-block label output{color:#E8A87C;font-weight:600;font-size:1rem}
+input[type=range]{
+  width:100%;appearance:none;height:6px;border-radius:99px;background:rgba(248,242,231,.2);outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  appearance:none;width:26px;height:26px;border-radius:50%;background:#E8A87C;border:3px solid var(--ink);
+  box-shadow:0 0 0 2px #E8A87C;cursor:grab;
+}
+input[type=range]::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;background:#E8A87C;border:3px solid var(--ink);box-shadow:0 0 0 2px #E8A87C;cursor:grab;
+}
+.price-tag{
+  background:var(--receipt);color:var(--ink);border-radius:16px;padding:34px 30px;text-align:center;
+  position:relative;transform:rotate(-1.2deg);box-shadow:0 20px 50px -20px rgba(0,0,0,.5);
+}
+.price-tag::before{
+  content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  width:22px;height:22px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 3px rgba(248,242,231,.4);
+}
+.price-tag .pt-label{font-family:'IBM Plex Mono',monospace;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.price-tag .pt-price{font-family:'Fraunces',serif;font-weight:700;font-size:3.4rem;letter-spacing:-.03em;color:var(--clay);font-variant-numeric:tabular-nums;line-height:1.15}
+.price-tag .pt-note{font-size:.85rem;color:var(--ink-soft);margin-top:6px}
+.price-tag .pt-note strong{color:var(--sage-deep)}
+
+/* ---------- fee table ---------- */
+.fees{padding:0 0 90px}
+.fees h2,.product h2,.faq h2{
+  font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.02em;margin-bottom:8px;
+}
+.section-sub{color:var(--ink-soft);margin-bottom:34px;max-width:58ch}
+.fee-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.fee-table th{
+  font-family:'IBM Plex Mono',monospace;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);text-align:left;padding:0 16px 12px;border-bottom:2px solid var(--ink);
+}
+.fee-table td{padding:15px 16px;border-bottom:1.5px dashed var(--line);vertical-align:top}
+.fee-table td:first-child{font-weight:700}
+.fee-table .rate{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--clay-dark);white-space:nowrap}
+.fee-table td.note{color:var(--ink-soft);font-size:.88rem}
+@media(max-width:700px){
+  .fee-table td.note{display:none}
+  .fee-table th:last-child{display:none}
+}
+
+/* ---------- product ---------- */
+.product{padding:0 0 100px}
+.product-card{
+  border:2px solid var(--ink);border-radius:24px;padding:52px 48px;position:relative;background:var(--receipt);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center;
+  box-shadow:8px 8px 0 var(--clay);
+}
+@media(max-width:900px){.product-card{grid-template-columns:1fr;padding:38px 28px}}
+.product .badge{
+  position:absolute;top:-16px;left:44px;background:var(--clay);color:var(--receipt);
+  font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  padding:8px 16px;border-radius:999px;
+}
+.product h2 em{font-style:italic;color:var(--clay)}
+.product ul{list-style:none;margin:22px 0 30px}
+.product li{padding:9px 0 9px 34px;position:relative;font-size:1rem}
+.product li::before{
+  content:"✓";position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;
+  background:var(--sage);color:var(--receipt);font-size:.75rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.product li strong{font-weight:700}
+.buy-btn{
+  display:inline-flex;align-items:center;gap:12px;background:var(--clay);color:var(--receipt);text-decoration:none;
+  font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;padding:17px 34px;border-radius:14px;
+  transition:transform .15s,box-shadow .15s,background .15s;box-shadow:0 12px 28px -10px rgba(193,78,40,.55);
+}
+.buy-btn:hover{background:var(--clay-dark);transform:translateY(-2px);box-shadow:0 18px 34px -10px rgba(193,78,40,.6)}
+.buy-btn .price{font-family:'IBM Plex Mono',monospace;font-size:.95rem;font-weight:600;background:rgba(255,253,246,.18);padding:4px 10px;border-radius:8px}
+.guarantee{font-size:.82rem;color:var(--ink-soft);margin-top:14px}
+.kit-visual{position:relative;height:300px}
+.kit-sheet{
+  position:absolute;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);
+  box-shadow:0 16px 40px -16px rgba(43,38,32,.35);padding:18px;overflow:hidden;
+}
+.kit-sheet .ks-title{font-family:'IBM Plex Mono',monospace;font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+.kit-sheet .ks-row{height:9px;border-radius:3px;margin-bottom:7px;background:var(--paper-deep)}
+.kit-sheet .ks-row.accent{background:var(--sage);opacity:.55;width:62%}
+.kit-sheet .ks-row.accent2{background:var(--clay);opacity:.5;width:44%}
+.kit-sheet:nth-child(1){width:64%;height:210px;left:0;top:16px;transform:rotate(-4deg)}
+.kit-sheet:nth-child(2){width:64%;height:210px;right:6%;top:44px;transform:rotate(2.5deg)}
+.kit-sheet:nth-child(3){width:64%;height:210px;left:16%;top:74px;transform:rotate(-.8deg);background:var(--receipt)}
+@media(max-width:900px){.kit-visual{display:none}}
+
+/* ---------- faq ---------- */
+.faq{padding:0 0 90px;max-width:780px}
+.faq details{border-bottom:1.5px dashed var(--line)}
+.faq summary{
+  cursor:pointer;list-style:none;padding:22px 40px 22px 0;font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;
+  position:relative;letter-spacing:-.01em;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  font-family:'IBM Plex Mono',monospace;font-size:1.3rem;color:var(--clay);transition:transform .2s;
+}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{padding:0 0 24px;color:var(--ink-soft);max-width:64ch}
+.faq details p strong{color:var(--ink)}
+
+/* ---------- footer ---------- */
+footer{border-top:1.5px dashed var(--line);padding:34px 0 44px;font-size:.83rem;color:var(--ink-soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:var(--clay);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.disclaimer{max-width:60ch}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">Maker<em>Margin</em></a>
+    <a class="header-cta" href="#kit">Get the Profit Kit</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="fee-stamp" aria-hidden="true">
+      <svg viewBox="0 0 150 150">
+        <defs><path id="circ" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+        <circle cx="75" cy="75" r="72" fill="none" stroke="#C14E28" stroke-width="1.5" stroke-dasharray="4 5"/>
+        <text font-family="IBM Plex Mono,monospace" font-size="12.5" font-weight="600" letter-spacing="3.5" fill="#C14E28">
+          <textPath href="#circ">UPDATED FOR 2026 FEES · NO SIGNUP · FREE ·</textPath>
+        </text>
+        <text x="75" y="70" text-anchor="middle" font-family="Fraunces,serif" font-style="italic" font-size="17" fill="#C14E28">every cent</text>
+        <text x="75" y="90" text-anchor="middle" font-family="Fraunces,serif" font-style="italic" font-size="17" fill="#C14E28">accounted for</text>
+      </svg>
+    </div>
+    <span class="kicker">Free Etsy fee &amp; profit calculator</span>
+    <h1>Etsy takes <span class="strike">more</span> than you think. Know what <em>you keep.</em></h1>
+    <p class="lede">Type in your price. See every fee Etsy charges on the sale — and your <strong>real profit</strong> after materials and shipping. Then price it backwards so the margin is never a surprise again.</p>
+  </div>
+</section>
+
+<section class="calc" id="calculator">
+  <div class="wrap calc-grid">
+
+    <div class="panel">
+      <h2>Your sale</h2>
+      <p class="sub">US seller rates. Everything updates as you type.</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="price">Item price <span class="hint">what the buyer pays</span></label>
+          <div class="money-input"><span>$</span><input type="number" id="price" value="30.00" min="0" step="0.5" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="shipCharge">Shipping you charge</label>
+          <div class="money-input"><span>$</span><input type="number" id="shipCharge" value="5.00" min="0" step="0.5" inputmode="decimal"></div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="materials">Materials cost</label>
+          <div class="money-input"><span>$</span><input type="number" id="materials" value="8.00" min="0" step="0.5" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="shipCost">Actual shipping cost</label>
+          <div class="money-input"><span>$</span><input type="number" id="shipCost" value="5.00" min="0" step="0.5" inputmode="decimal"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="labor">Your labor <span class="hint">optional — you deserve to be paid</span></label>
+        <div class="money-input"><span>$</span><input type="number" id="labor" value="0" min="0" step="1" inputmode="decimal"></div>
+      </div>
+
+      <fieldset class="toggle-set">
+        <legend>Situational fees</legend>
+        <label class="toggle">
+          <input type="checkbox" id="offsiteAds">
+          <span class="switch"></span>
+          <span class="t-label">Sale came from an Offsite Ad
+            <small>Etsy advertised your listing off-platform and the buyer clicked it</small>
+          </span>
+        </label>
+        <div class="ads-rate" id="adsRate">
+          <button type="button" data-rate="0.15" class="on">15% — under $10k/yr</button>
+          <button type="button" data-rate="0.12">12% — over $10k/yr</button>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="receipt-wrap">
+      <div class="receipt" role="status" aria-live="polite">
+        <h3>Maker Margin<small>* * * sale summary * * *</small></h3>
+        <div class="r-lines">
+          <div class="r-line"><span>Buyer pays</span><span class="amt" id="rRevenue">$35.00</span></div>
+          <div class="r-line fee"><span>Listing fee</span><span class="amt" id="rListing">$0.20</span></div>
+          <div class="r-line fee"><span>Transaction 6.5%</span><span class="amt" id="rTransaction">$2.28</span></div>
+          <div class="r-line fee"><span>Processing 3% + 25¢</span><span class="amt" id="rProcessing">$1.30</span></div>
+          <div class="r-line fee hidden" id="rOffsiteRow"><span id="rOffsiteLabel">Offsite Ads 15%</span><span class="amt" id="rOffsite">$5.25</span></div>
+          <div class="r-line muted"><span>Etsy's cut</span><span class="amt" id="rFeesTotal">$3.78 (10.8%)</span></div>
+          <div class="r-line cost"><span>Materials</span><span class="amt" id="rMaterials">$8.00</span></div>
+          <div class="r-line cost"><span>Shipping cost</span><span class="amt" id="rShipCost">$5.00</span></div>
+          <div class="r-line cost hidden" id="rLaborRow"><span>Your labor</span><span class="amt" id="rLabor">$0.00</span></div>
+        </div>
+        <div class="r-total">
+          <div class="label">You actually keep</div>
+          <div class="big" id="rProfit">$18.22</div>
+          <div class="per-dollar" id="rPerDollar">52¢ of every $1</div>
+          <div class="margin-bar" aria-hidden="true">
+            <div class="seg-fees" id="barFees"></div>
+            <div class="seg-costs" id="barCosts"></div>
+            <div class="seg-profit" id="barProfit"></div>
+          </div>
+          <div class="bar-key"><span class="k-fees">Etsy</span><span class="k-costs">your costs</span><span class="k-profit">profit</span></div>
+        </div>
+      </div>
+      <div class="receipt-tail"></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="reverse" id="reverse">
+  <div class="wrap">
+    <div class="reverse-inner">
+      <div>
+        <h2>Stop guessing. <em>Price it backwards.</em></h2>
+        <p>Because Etsy's fees are a percentage of your price, you can't just "add a few dollars." Pick the margin you want — we'll solve for the exact price, fees included, using your costs from above.</p>
+        <div class="slider-block">
+          <label for="targetMargin">Target profit margin <output id="marginOut">40%</output></label>
+          <input type="range" id="targetMargin" min="10" max="80" value="40" step="5">
+        </div>
+      </div>
+      <div class="price-tag">
+        <div class="pt-label">Charge this</div>
+        <div class="pt-price" id="suggestedPrice">$36.55</div>
+        <div class="pt-note">≈ <strong id="suggestedProfit">$16.62 profit</strong> per sale after all fees<span id="suggestedNote"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fees" id="fees">
+  <div class="wrap">
+    <h2>Every Etsy fee, in plain English</h2>
+    <p class="section-sub">Current US rates as of July 2026, per <a href="https://www.etsy.com/legal/fees/" rel="noopener" style="color:var(--clay)">Etsy's official fee policy</a>. The transaction fee applies to your <strong>item price + shipping</strong> — the thing most sellers miss.</p>
+    <table class="fee-table">
+      <thead><tr><th>Fee</th><th>Rate</th><th>When you pay it</th></tr></thead>
+      <tbody>
+        <tr><td>Listing fee</td><td class="rate">$0.20</td><td class="note">Per listing, every 4 months — and it auto-renews each time the item sells.</td></tr>
+        <tr><td>Transaction fee</td><td class="rate">6.5%</td><td class="note">On the full amount the buyer pays you: item price, shipping, gift wrap, personalization.</td></tr>
+        <tr><td>Payment processing</td><td class="rate">3% + $0.25</td><td class="note">On every order paid through Etsy Payments (nearly all orders). Rate shown is US; varies by country.</td></tr>
+        <tr><td>Offsite Ads</td><td class="rate">12–15%</td><td class="note">Only when a sale comes from an ad Etsy ran off-platform. 12% is mandatory above $10k/yr in sales; 15% below (optional).</td></tr>
+        <tr><td>Etsy Ads</td><td class="rate">your budget</td><td class="note">Optional onsite ads — you set a daily budget and pay per click.</td></tr>
+        <tr><td>Currency conversion</td><td class="rate">2.5%</td><td class="note">Only if your listing currency differs from your payout currency.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="product" id="kit">
+  <div class="wrap">
+    <div class="product-card">
+      <span class="badge">For serious sellers</span>
+      <div>
+        <h2>The Etsy <em>Profit Kit</em></h2>
+        <p class="section-sub" style="margin-bottom:0">This calculator shows you one sale. The Profit Kit runs your <strong>whole shop</strong> — a spreadsheet system that prices every product, tracks every order's true profit, and tells you which listings are quietly losing money.</p>
+        <ul>
+          <li><strong>Bulk pricing engine</strong> — price 50 products at once with your target margin, fees auto-calculated</li>
+          <li><strong>Order profit tracker</strong> — log sales, see real monthly profit (not Etsy's "revenue" number)</li>
+          <li><strong>Fee-proof price list</strong> — printable cheat sheet of break-even and target prices per product</li>
+          <li><strong>2026 fee reference</strong> — every fee explained, with the math shown</li>
+        </ul>
+        <a class="buy-btn" href="https://gumroad.com" id="buyLink">Get the Profit Kit <span class="price">$19</span></a>
+        <p class="guarantee">Instant download · Works in Excel &amp; Google Sheets · Free fee-change updates</p>
+      </div>
+      <div class="kit-visual" aria-hidden="true">
+        <div class="kit-sheet"><div class="ks-title">Pricing Engine</div><div class="ks-row accent"></div><div class="ks-row"></div><div class="ks-row accent2"></div><div class="ks-row"></div><div class="ks-row accent"></div><div class="ks-row"></div><div class="ks-row"></div></div>
+        <div class="kit-sheet"><div class="ks-title">Order Tracker</div><div class="ks-row"></div><div class="ks-row accent"></div><div class="ks-row"></div><div class="ks-row accent2"></div><div class="ks-row"></div><div class="ks-row accent"></div><div class="ks-row"></div></div>
+        <div class="kit-sheet"><div class="ks-title">Profit Dashboard</div><div class="ks-row accent"></div><div class="ks-row accent2"></div><div class="ks-row"></div><div class="ks-row accent"></div><div class="ks-row"></div><div class="ks-row"></div><div class="ks-row accent2"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>Questions sellers actually ask</h2>
+    <div style="margin-top:26px">
+      <details>
+        <summary>How much does Etsy take from a $30 sale?</summary>
+        <p>With $5 shipping, mandatory fees on a $30 item come to about <strong>$3.78</strong> — a $0.20 listing fee, $2.28 transaction fee (6.5% of $35), and $1.30 payment processing (3% + $0.25). That's roughly 11% of the order. If the sale came from an Offsite Ad at 15%, add $5.25 more and Etsy's cut jumps to about 26%.</p>
+      </details>
+      <details>
+        <summary>Does Etsy really charge fees on shipping?</summary>
+        <p>Yes — the 6.5% transaction fee applies to <strong>everything the buyer pays you</strong>, including shipping and gift wrap. Charging $10 shipping doesn't dodge fees; it just moves where they're calculated. This is the single most common reason sellers' margins are thinner than they think.</p>
+      </details>
+      <details>
+        <summary>What's the difference between the 12% and 15% Offsite Ads fee?</summary>
+        <p>If your shop made <strong>$10,000+ in the past 365 days</strong>, you're enrolled at 12% and can't opt out. Under $10k, the rate is 15% but participation is optional. Either way, you only pay when a buyer purchases through an ad Etsy placed off-platform.</p>
+      </details>
+      <details>
+        <summary>How should I price my products so I actually profit?</summary>
+        <p>Work backwards from the margin you want instead of adding a markup to costs. Because Etsy's fees are percentages, a flat markup gets eaten. Use the <a href="#reverse" style="color:var(--clay)">reverse calculator above</a> for one product — or the <a href="#kit" style="color:var(--clay)">Profit Kit</a> to do it for your entire shop at once.</p>
+      </details>
+      <details>
+        <summary>Is this calculator really free? What's the catch?</summary>
+        <p>Really free, no signup, and your numbers never leave your browser — everything is calculated on this page. We make money when serious sellers upgrade to the Profit Kit spreadsheet. That's it.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="disclaimer">MakerMargin is not affiliated with Etsy, Inc. Fee rates are US rates current as of July 2026 per <a href="https://www.etsy.com/legal/fees/" rel="noopener">Etsy's fee policy</a> and may change. This is an estimate, not tax or accounting advice.</p>
+    <p>Made with 🧡 for makers · <a href="#kit">Etsy Profit Kit</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const fmt=n=>'$'+(Math.round(n*100)/100).toFixed(2);
+  const inputs=['price','shipCharge','materials','shipCost','labor'].map($);
+  const offsite=$('offsiteAds'), adsRate=$('adsRate');
+  let adsPct=0.15;
+
+  const state=()=>{
+    const v=id=>Math.max(0,parseFloat($(id).value)||0);
+    return {price:v('price'),ship:v('shipCharge'),materials:v('materials'),shipCost:v('shipCost'),labor:v('labor'),ads:offsite.checked?adsPct:0};
+  };
+
+  function fees(revenue,ads){
+    const listing=0.20;
+    const transaction=revenue*0.065;
+    const processing=revenue*0.03+0.25;
+    const offsiteFee=revenue*ads;
+    return {listing,transaction,processing,offsiteFee,total:listing+transaction+processing+offsiteFee};
+  }
+
+  function render(){
+    const s=state();
+    const revenue=s.price+s.ship;
+    const f=fees(revenue,s.ads);
+    const costs=s.materials+s.shipCost+s.labor;
+    const profit=revenue-f.total-costs;
+    const pct=revenue>0?f.total/revenue:0;
+
+    $('rRevenue').textContent=fmt(revenue);
+    $('rListing').textContent=fmt(f.listing);
+    $('rTransaction').textContent=fmt(f.transaction);
+    $('rProcessing').textContent=fmt(f.processing);
+    $('rOffsiteRow').classList.toggle('hidden',s.ads===0);
+    $('rOffsiteLabel').textContent='Offsite Ads '+(adsPct*100)+'%';
+    $('rOffsite').textContent=fmt(f.offsiteFee);
+    $('rFeesTotal').textContent=fmt(f.total)+' ('+(pct*100).toFixed(1)+'%)';
+    $('rMaterials').textContent=fmt(s.materials);
+    $('rShipCost').textContent=fmt(s.shipCost);
+    $('rLaborRow').classList.toggle('hidden',s.labor===0);
+    $('rLabor').textContent=fmt(s.labor);
+
+    const profitEl=$('rProfit'), perEl=$('rPerDollar');
+    profitEl.textContent=(profit<0?'−':'')+fmt(Math.abs(profit));
+    profitEl.classList.toggle('loss',profit<0);
+    perEl.classList.toggle('loss',profit<0);
+    if(revenue>0){
+      const cents=Math.round(profit/revenue*100);
+      perEl.textContent=profit<0?'losing money on every sale':cents+'¢ of every $1';
+    } else perEl.textContent='—';
+
+    const total=Math.max(revenue,0.01);
+    const wF=Math.min(100,f.total/total*100), wC=Math.min(100-wF,costs/total*100), wP=Math.max(0,100-wF-wC-(profit<0?100:0));
+    $('barFees').style.width=wF+'%';
+    $('barCosts').style.width=wC+'%';
+    $('barProfit').style.width=(profit<0?0:wP)+'%';
+
+    renderReverse(s);
+  }
+
+  function renderReverse(s){
+    const m=parseInt($('targetMargin').value)/100;
+    $('marginOut').textContent=Math.round(m*100)+'%';
+    // solve: R(1-varPct) - fixed - costs = m*R  =>  R = (fixed+costs)/(1-varPct-m)
+    const varPct=0.065+0.03+s.ads;
+    const fixed=0.20+0.25;
+    const costs=s.materials+s.shipCost+s.labor;
+    const denom=1-varPct-m;
+    const tag=$('suggestedPrice'), note=$('suggestedNote');
+    if(denom<=0.02){
+      tag.textContent='—';
+      $('suggestedProfit').textContent='margin too high';
+      note.textContent=' for these fees — lower the target';
+      return;
+    }
+    const revenue=(fixed+costs)/denom;
+    const price=Math.max(0,revenue-s.ship);
+    const profit=revenue*m;
+    tag.textContent=fmt(price);
+    $('suggestedProfit').textContent=fmt(profit)+' profit';
+    note.textContent=s.ship>0?' (charging '+fmt(s.ship)+' shipping)':'';
+  }
+
+  inputs.forEach(i=>i.addEventListener('input',render));
+  offsite.addEventListener('change',()=>{adsRate.classList.toggle('show',offsite.checked);render();});
+  adsRate.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    adsRate.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');adsPct=parseFloat(b.dataset.rate);render();
+  }));
+  $('targetMargin').addEventListener('input',render);
+  render();
+})();
+</script>
+</body>
+</html>
